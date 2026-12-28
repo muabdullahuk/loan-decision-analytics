@@ -39,4 +39,4 @@ The private coursework file stays outside Git. The schema is defined by NUM, CAT
 
 This split cannot verify applicant identity, future performance or generalisation to other lenders. Historical decisions can encode unequal treatment. The conditional amount exercise has selection bias. No causal effect, default risk, lending rule or production suitability is inferred. A later assessment would require prospective validation and outcome data.
 
-Independent portfolio reconstruction from university coursework, with AI-assisted implementation and tests.
+Independent portfolio reconstruction from university coursework.
