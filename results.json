@@ -1,0 +1,35 @@
+{
+  "input": 58645,
+  "train": 46920,
+  "holdout": 11724,
+  "test_declines": 1689,
+  "classification": {
+    "constant": {
+      "roc_auc": 0.5,
+      "average_precision": 0.14406,
+      "brier": 0.12331
+    },
+    "logistic": {
+      "roc_auc": 0.84119,
+      "average_precision": 0.55425,
+      "brier": 0.09007
+    },
+    "boosting": {
+      "roc_auc": 0.91224,
+      "average_precision": 0.73997,
+      "brier": 0.06558
+    }
+  },
+  "amounts": {
+    "train": 40258,
+    "test": 10033,
+    "median": {
+      "mae": 33398.22,
+      "median_absolute_error": 23611.0
+    },
+    "boosting": {
+      "mae": 5757.83,
+      "median_absolute_error": 2745.26
+    }
+  }
+}

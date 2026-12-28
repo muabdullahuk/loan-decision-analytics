@@ -1,2 +1,42 @@
-# loan-decision-analytics
-Modelling historical loan decisions and conditional amounts with grouped holdouts, calibration metrics and explicit leakage controls.
+# Loan decision analytics
+
+**Can a model reproduce recorded lending decisions from application information alone?** This retrospective study compares two classifiers, then estimates the recorded amount among approved cases. The target describes a past decision. There are no observed repayment outcomes here.
+
+## Results
+
+On 11,724 held-out applications, 1,689 were labelled as declines. A constant score would yield average precision of 0.144. Boosting increased it to 0.740.
+
+| Model | ROC AUC ↑ | Average precision ↑ | Brier loss ↓ |
+|---|---:|---:|---:|
+| Training prevalence | 0.500 | 0.144 | 0.123 |
+| Logistic regression | 0.841 | 0.554 | 0.090 |
+| Histogram gradient boosting | 0.912 | 0.740 | 0.066 |
+
+Among 10,033 held-out approvals with positive finite amounts, boosting reduced median absolute error from 23,611 to 2,745 source units. The large gap between mean and median errors suggests inspecting the tails before interpreting the estimates. See [full precision results](results.json) and [implementation](study.py).
+
+## Design choices
+
+1. Start from 58,645 rows. Exclude one missing decision. Normalise whitespace, case and approval synonyms. Fail on unknown outcomes.
+2. Restrict inputs to income, employment history, requested amount, credit history length, ownership, purpose and prior default flag. Exclude account and sort codes, demographics, rates and downstream decisions. Removing attributes alone cannot eliminate proxy effects.
+3. Split unique predictor profiles once with seed 42. Fit imputation, scaling and one-hot encoding on 46,920 training rows only. The preprocessing treats negative numeric values and employment exceeding 80 years as missing.
+4. Use fixed model settings. Fit amount models only on the eligible training subset. The comparator always predicts its median.
+
+## Reproduce
+
+Use Python 3.11 or 3.12 from the repository root.
+
+```bash
+python -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+python -m unittest -v
+OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=1 python study.py /path/to/loan_applications_data.csv
+```
+
+The private coursework file stays outside Git. The schema is defined by NUM, CAT, LABEL and LIMIT in study.py. Tests run a synthetic fixture through both tasks without it.
+
+## Limits
+
+This split cannot verify applicant identity, future performance or generalisation to other lenders. Historical decisions can encode unequal treatment. The conditional amount exercise has selection bias. No causal effect, default risk, lending rule or production suitability is inferred. A later assessment would require prospective validation and outcome data.
+
+Independent portfolio reconstruction from university coursework, with AI-assisted implementation and tests.
