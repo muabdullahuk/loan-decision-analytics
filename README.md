@@ -1,5 +1,7 @@
 # Loan decision analytics
 
+![Recorded decisions across ten score groups](figure.svg)
+
 **Can a model reproduce recorded lending decisions from application information alone?** This retrospective study compares two classifiers, then estimates the recorded amount among approved cases. The target describes a past decision. There are no observed repayment outcomes here.
 
 ## Results
@@ -20,6 +22,14 @@ Among 10,033 held-out approvals with positive finite amounts, boosting reduced m
 2. Restrict inputs to income, employment history, requested amount, credit history length, ownership, purpose and prior default flag. Exclude account and sort codes, demographics, rates and downstream decisions. Removing attributes alone cannot eliminate proxy effects.
 3. Split unique predictor profiles once with seed 42. Fit imputation, scaling and one-hot encoding on 46,920 training rows only. The preprocessing treats negative numeric values and employment exceeding 80 years as missing.
 4. Use fixed model settings. Fit amount models only on the eligible training subset. The comparator always predicts its median.
+
+## Score calibration
+
+In the highest-scoring tenth of the boosting holdout, the mean prediction was 76.94% and 80.03% were recorded declines. The difference matters even with strong ranking performance. See the [model card](MODEL_CARD.md) for inputs, selection effects and intended use.
+
+The chart can be regenerated without private records. Install the optional plotting dependency with `python -m pip install matplotlib==3.10.8` and run `python figure.py` from the repository root.
+
+With the original input, replace `study.py` in the run command below with `diagnose.py` to reproduce [the supplementary results](diagnostics.json). The script checks the main metrics before printing the aggregates.
 
 ## Reproduce
 

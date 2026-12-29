@@ -1,0 +1,106 @@
+{
+  "logistic": [
+    {
+      "n": 1173,
+      "predicted": 0.002482,
+      "observed": 0.007673
+    },
+    {
+      "n": 1173,
+      "predicted": 0.010203,
+      "observed": 0.018755
+    },
+    {
+      "n": 1173,
+      "predicted": 0.021688,
+      "observed": 0.037511
+    },
+    {
+      "n": 1173,
+      "predicted": 0.037997,
+      "observed": 0.040068
+    },
+    {
+      "n": 1172,
+      "predicted": 0.061975,
+      "observed": 0.075085
+    },
+    {
+      "n": 1172,
+      "predicted": 0.09534,
+      "observed": 0.090444
+    },
+    {
+      "n": 1172,
+      "predicted": 0.142268,
+      "observed": 0.099829
+    },
+    {
+      "n": 1172,
+      "predicted": 0.207487,
+      "observed": 0.145904
+    },
+    {
+      "n": 1172,
+      "predicted": 0.311728,
+      "observed": 0.296075
+    },
+    {
+      "n": 1172,
+      "predicted": 0.543753,
+      "observed": 0.629693
+    }
+  ],
+  "boosting": [
+    {
+      "n": 1173,
+      "predicted": 0.006045,
+      "observed": 0.001705
+    },
+    {
+      "n": 1173,
+      "predicted": 0.012973,
+      "observed": 0.005115
+    },
+    {
+      "n": 1173,
+      "predicted": 0.020786,
+      "observed": 0.016198
+    },
+    {
+      "n": 1173,
+      "predicted": 0.029734,
+      "observed": 0.015345
+    },
+    {
+      "n": 1172,
+      "predicted": 0.040661,
+      "observed": 0.03157
+    },
+    {
+      "n": 1172,
+      "predicted": 0.056503,
+      "observed": 0.051195
+    },
+    {
+      "n": 1172,
+      "predicted": 0.084523,
+      "observed": 0.091297
+    },
+    {
+      "n": 1172,
+      "predicted": 0.13413,
+      "observed": 0.154437
+    },
+    {
+      "n": 1172,
+      "predicted": 0.274694,
+      "observed": 0.273891
+    },
+    {
+      "n": 1172,
+      "predicted": 0.769407,
+      "observed": 0.800341
+    }
+  ]
+}

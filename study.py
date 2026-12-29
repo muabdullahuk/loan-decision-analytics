@@ -45,7 +45,7 @@ def preprocessing():
     return ColumnTransformer([('numeric', numeric, NUM), ('category', categorical, CAT)])
 
 
-def evaluate(raw):
+def evaluate(raw, diagnostics=None):
     x, y, groups, amounts = prepare(raw)
     train, test = next(GroupShuffleSplit(n_splits=1, test_size=.2, random_state=42)
                        .split(x, y, groups))
@@ -63,6 +63,14 @@ def evaluate(raw):
             fit = make_pipeline(preprocessing(), model).fit(x.iloc[train], y.iloc[train])
             prob = fit.predict_proba(x.iloc[test])[:, 1]
         truth = y.iloc[test]
+        if diagnostics is not None and model is not None:
+            # Equal-frequency groups ordered by estimated decline probability.
+            groups = np.array_split(np.argsort(prob, kind="stable"), 10)
+            diagnostics[name] = [
+                dict(n=len(g), predicted=round(float(prob[g].mean()), 6),
+                     observed=round(float(truth.iloc[g].mean()), 6))
+                for g in groups if len(g)
+            ]
         report['classification'][name] = {
             'roc_auc': round(float(roc_auc_score(truth, prob)), 5),
             'average_precision': round(float(average_precision_score(truth, prob)), 5),
