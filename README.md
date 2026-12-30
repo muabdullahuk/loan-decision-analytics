@@ -31,6 +31,12 @@ The chart can be regenerated without private records. Install the optional plott
 
 With the original input, replace `study.py` in the run command below with `diagnose.py` to reproduce [the supplementary results](diagnostics.json). The script checks the main metrics before printing the aggregates.
 
+## Check calibration without applicant data
+
+In the highest boosting score group, the mean predicted decline rate was 76.94% and the recorded rate was 80.03% across 1,172 applications. The 3.09 percentage point gap illustrates why a ranking score alone cannot establish probability accuracy.
+
+Use the [saved score groups](diagnostics.json) to check the arithmetic. The [test fixture](test_study.py) generates fictional applications and checks that applicant identifiers and the approved amount stay outside the predictor set.
+
 ## Reproduce
 
 Use Python 3.11 or 3.12 from the repository root.
